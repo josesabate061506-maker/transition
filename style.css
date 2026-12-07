@@ -1,0 +1,121 @@
+:root {
+  --track: 800;   /* road length in px */
+  --d: 100;       /* wheel diameter in px */
+  --time: 4s;     /* time to cross the road */
+  --direction: normal;
+  --play-state: running;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef1f4;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #2c3e50;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--track) * 1px + 40px);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.road {
+  position: relative;
+  width: 100%;
+  max-width: calc(var(--track) * 1px);
+  height: calc(var(--d) * 1px + 20px);
+  margin: 0 auto;
+  border-bottom: 4px solid #34495e;
+  /* Subtle dashed road markings */
+  background-image: linear-gradient(to right, #bdc3c7 50%, transparent 50%);
+  background-position: bottom 6px left 0;
+  background-size: 40px 2px;
+  background-repeat: repeat-x;
+  overflow: hidden;
+}
+
+.wheel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: calc(var(--d) * 1px);
+  height: calc(var(--d) * 1px);
+  animation: roll var(--time) linear infinite;
+  animation-direction: var(--direction);
+  animation-play-state: var(--play-state);
+}
+
+/* Distance traveled / radius = rotation in radians (rolls without slipping) */
+@keyframes roll {
+  from {
+    transform: translateX(0) rotate(0rad);
+  }
+  to {
+    transform: translateX(calc((var(--track) - var(--d)) * 1px))
+               rotate(calc((var(--track) - var(--d)) / (var(--d) / 2) * 1rad));
+  }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: #ffffff;
+  padding: 16px 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+button {
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  background: #3498db;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #2980b9;
+}
+
+button#reverseBtn {
+  background: #34495e;
+}
+
+button#reverseBtn:hover {
+  background: #2c3e50;
+}
+
+.slider-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.telemetry {
+  text-align: center;
+  font-size: 13px;
+  color: #576574;
+  background: #dfe6e9;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+}
